@@ -173,7 +173,6 @@ jobs:
         run: trivy --version
 
       - name: Run Trivy Filesystem Scan
-        continue-on-error: true
         run: |
           trivy fs \
             --format sarif \
@@ -189,8 +188,8 @@ jobs:
           find . -name "*.sarif"
 
       - name: Upload Trivy Scan Results
-        if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('trivy-fs.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: ./trivy-fs.sarif
 
