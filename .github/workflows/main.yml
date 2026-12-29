@@ -258,7 +258,7 @@ jobs:
         run: |
           docker run -d \
             --name zomato-test \
-            -p 3000:3000 \
+            -p 3000:80 \
             ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
           sleep 20
           docker ps
