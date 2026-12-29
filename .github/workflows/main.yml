@@ -135,7 +135,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: artifact-1
-          path: dist/
+          path: build/
 
   # ───────────────────────────────────────────
   # JOB 2: Security & Docker Validation
